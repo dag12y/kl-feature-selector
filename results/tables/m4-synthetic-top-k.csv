@@ -1,0 +1,126 @@
+dataset,seed,method,k,informative_features,informative_precision,informative_recall,noise_count,noise_features
+synthetic,42,kl_equal_width,3,3,1.0,0.1875,0,[]
+synthetic,42,kl_equal_width,5,5,1.0,0.3125,0,[]
+synthetic,42,kl_equal_width,10,10,1.0,0.625,0,[]
+synthetic,42,kl_equal_width,15,15,1.0,0.9375,0,[]
+synthetic,42,kl_equal_width,20,16,0.8,1.0,4,"[""noise_01"", ""noise_10"", ""noise_12"", ""noise_05""]"
+synthetic,42,kl_quantile,3,3,1.0,0.1875,0,[]
+synthetic,42,kl_quantile,5,5,1.0,0.3125,0,[]
+synthetic,42,kl_quantile,10,10,1.0,0.625,0,[]
+synthetic,42,kl_quantile,15,15,1.0,0.9375,0,[]
+synthetic,42,kl_quantile,20,16,0.8,1.0,4,"[""noise_09"", ""noise_03"", ""noise_05"", ""noise_10""]"
+synthetic,42,mutual_information,3,3,1.0,0.1875,0,[]
+synthetic,42,mutual_information,5,5,1.0,0.3125,0,[]
+synthetic,42,mutual_information,10,10,1.0,0.625,0,[]
+synthetic,42,mutual_information,15,13,0.8666666666666667,0.8125,2,"[""noise_12"", ""noise_01""]"
+synthetic,42,mutual_information,20,15,0.75,0.9375,5,"[""noise_12"", ""noise_01"", ""noise_11"", ""noise_03"", ""noise_05""]"
+synthetic,42,anova_f,3,3,1.0,0.1875,0,[]
+synthetic,42,anova_f,5,5,1.0,0.3125,0,[]
+synthetic,42,anova_f,10,9,0.9,0.5625,1,"[""noise_03""]"
+synthetic,42,anova_f,15,12,0.8,0.75,3,"[""noise_03"", ""noise_08"", ""noise_12""]"
+synthetic,42,anova_f,20,14,0.7,0.875,6,"[""noise_03"", ""noise_08"", ""noise_12"", ""noise_11"", ""noise_01"", ""noise_09""]"
+synthetic,42,ks,3,3,1.0,0.1875,0,[]
+synthetic,42,ks,5,5,1.0,0.3125,0,[]
+synthetic,42,ks,10,10,1.0,0.625,0,[]
+synthetic,42,ks,15,15,1.0,0.9375,0,[]
+synthetic,42,ks,20,16,0.8,1.0,4,"[""noise_09"", ""noise_03"", ""noise_08"", ""noise_12""]"
+synthetic,43,kl_equal_width,3,3,1.0,0.1875,0,[]
+synthetic,43,kl_equal_width,5,5,1.0,0.3125,0,[]
+synthetic,43,kl_equal_width,10,10,1.0,0.625,0,[]
+synthetic,43,kl_equal_width,15,15,1.0,0.9375,0,[]
+synthetic,43,kl_equal_width,20,16,0.8,1.0,4,"[""noise_03"", ""noise_10"", ""noise_06"", ""noise_12""]"
+synthetic,43,kl_quantile,3,3,1.0,0.1875,0,[]
+synthetic,43,kl_quantile,5,5,1.0,0.3125,0,[]
+synthetic,43,kl_quantile,10,10,1.0,0.625,0,[]
+synthetic,43,kl_quantile,15,15,1.0,0.9375,0,[]
+synthetic,43,kl_quantile,20,16,0.8,1.0,3,"[""noise_09"", ""noise_12"", ""noise_02""]"
+synthetic,43,mutual_information,3,3,1.0,0.1875,0,[]
+synthetic,43,mutual_information,5,5,1.0,0.3125,0,[]
+synthetic,43,mutual_information,10,10,1.0,0.625,0,[]
+synthetic,43,mutual_information,15,14,0.9333333333333333,0.875,1,"[""noise_07""]"
+synthetic,43,mutual_information,20,15,0.75,0.9375,5,"[""noise_07"", ""noise_03"", ""noise_10"", ""noise_11"", ""noise_01""]"
+synthetic,43,anova_f,3,3,1.0,0.1875,0,[]
+synthetic,43,anova_f,5,5,1.0,0.3125,0,[]
+synthetic,43,anova_f,10,9,0.9,0.5625,1,"[""noise_12""]"
+synthetic,43,anova_f,15,12,0.8,0.75,3,"[""noise_12"", ""noise_11"", ""noise_05""]"
+synthetic,43,anova_f,20,14,0.7,0.875,6,"[""noise_12"", ""noise_11"", ""noise_05"", ""noise_08"", ""noise_07"", ""noise_03""]"
+synthetic,43,ks,3,3,1.0,0.1875,0,[]
+synthetic,43,ks,5,5,1.0,0.3125,0,[]
+synthetic,43,ks,10,10,1.0,0.625,0,[]
+synthetic,43,ks,15,15,1.0,0.9375,0,[]
+synthetic,43,ks,20,16,0.8,1.0,3,"[""noise_12"", ""noise_08"", ""noise_05""]"
+synthetic,44,kl_equal_width,3,3,1.0,0.1875,0,[]
+synthetic,44,kl_equal_width,5,5,1.0,0.3125,0,[]
+synthetic,44,kl_equal_width,10,10,1.0,0.625,0,[]
+synthetic,44,kl_equal_width,15,15,1.0,0.9375,0,[]
+synthetic,44,kl_equal_width,20,16,0.8,1.0,3,"[""noise_09"", ""noise_10"", ""noise_12""]"
+synthetic,44,kl_quantile,3,3,1.0,0.1875,0,[]
+synthetic,44,kl_quantile,5,5,1.0,0.3125,0,[]
+synthetic,44,kl_quantile,10,10,1.0,0.625,0,[]
+synthetic,44,kl_quantile,15,15,1.0,0.9375,0,[]
+synthetic,44,kl_quantile,20,16,0.8,1.0,4,"[""noise_12"", ""noise_08"", ""noise_09"", ""noise_03""]"
+synthetic,44,mutual_information,3,3,1.0,0.1875,0,[]
+synthetic,44,mutual_information,5,5,1.0,0.3125,0,[]
+synthetic,44,mutual_information,10,10,1.0,0.625,0,[]
+synthetic,44,mutual_information,15,14,0.9333333333333333,0.875,1,"[""noise_01""]"
+synthetic,44,mutual_information,20,15,0.75,0.9375,5,"[""noise_01"", ""noise_10"", ""noise_09"", ""noise_03"", ""noise_05""]"
+synthetic,44,anova_f,3,3,1.0,0.1875,0,[]
+synthetic,44,anova_f,5,5,1.0,0.3125,0,[]
+synthetic,44,anova_f,10,9,0.9,0.5625,1,"[""noise_12""]"
+synthetic,44,anova_f,15,10,0.6666666666666666,0.625,5,"[""noise_12"", ""noise_11"", ""noise_04"", ""noise_01"", ""noise_08""]"
+synthetic,44,anova_f,20,13,0.65,0.8125,7,"[""noise_12"", ""noise_11"", ""noise_04"", ""noise_01"", ""noise_08"", ""noise_02"", ""noise_07""]"
+synthetic,44,ks,3,3,1.0,0.1875,0,[]
+synthetic,44,ks,5,5,1.0,0.3125,0,[]
+synthetic,44,ks,10,10,1.0,0.625,0,[]
+synthetic,44,ks,15,15,1.0,0.9375,0,[]
+synthetic,44,ks,20,16,0.8,1.0,4,"[""noise_12"", ""noise_09"", ""noise_04"", ""noise_08""]"
+synthetic,45,kl_equal_width,3,3,1.0,0.1875,0,[]
+synthetic,45,kl_equal_width,5,5,1.0,0.3125,0,[]
+synthetic,45,kl_equal_width,10,10,1.0,0.625,0,[]
+synthetic,45,kl_equal_width,15,15,1.0,0.9375,0,[]
+synthetic,45,kl_equal_width,20,16,0.8,1.0,4,"[""noise_10"", ""noise_09"", ""noise_12"", ""noise_06""]"
+synthetic,45,kl_quantile,3,3,1.0,0.1875,0,[]
+synthetic,45,kl_quantile,5,5,1.0,0.3125,0,[]
+synthetic,45,kl_quantile,10,10,1.0,0.625,0,[]
+synthetic,45,kl_quantile,15,15,1.0,0.9375,0,[]
+synthetic,45,kl_quantile,20,16,0.8,1.0,4,"[""noise_01"", ""noise_09"", ""noise_02"", ""noise_05""]"
+synthetic,45,mutual_information,3,3,1.0,0.1875,0,[]
+synthetic,45,mutual_information,5,5,1.0,0.3125,0,[]
+synthetic,45,mutual_information,10,10,1.0,0.625,0,[]
+synthetic,45,mutual_information,15,14,0.9333333333333333,0.875,1,"[""noise_01""]"
+synthetic,45,mutual_information,20,15,0.75,0.9375,5,"[""noise_01"", ""noise_05"", ""noise_11"", ""noise_02"", ""noise_03""]"
+synthetic,45,anova_f,3,3,1.0,0.1875,0,[]
+synthetic,45,anova_f,5,5,1.0,0.3125,0,[]
+synthetic,45,anova_f,10,9,0.9,0.5625,1,"[""noise_03""]"
+synthetic,45,anova_f,15,11,0.7333333333333333,0.6875,4,"[""noise_03"", ""noise_04"", ""noise_12"", ""noise_07""]"
+synthetic,45,anova_f,20,13,0.65,0.8125,7,"[""noise_03"", ""noise_04"", ""noise_12"", ""noise_07"", ""noise_11"", ""noise_02"", ""noise_05""]"
+synthetic,45,ks,3,3,1.0,0.1875,0,[]
+synthetic,45,ks,5,5,1.0,0.3125,0,[]
+synthetic,45,ks,10,10,1.0,0.625,0,[]
+synthetic,45,ks,15,15,1.0,0.9375,0,[]
+synthetic,45,ks,20,16,0.8,1.0,4,"[""noise_04"", ""noise_09"", ""noise_03"", ""noise_12""]"
+synthetic,46,kl_equal_width,3,3,1.0,0.1875,0,[]
+synthetic,46,kl_equal_width,5,5,1.0,0.3125,0,[]
+synthetic,46,kl_equal_width,10,10,1.0,0.625,0,[]
+synthetic,46,kl_equal_width,15,15,1.0,0.9375,0,[]
+synthetic,46,kl_equal_width,20,16,0.8,1.0,3,"[""noise_10"", ""noise_01"", ""noise_08""]"
+synthetic,46,kl_quantile,3,3,1.0,0.1875,0,[]
+synthetic,46,kl_quantile,5,5,1.0,0.3125,0,[]
+synthetic,46,kl_quantile,10,10,1.0,0.625,0,[]
+synthetic,46,kl_quantile,15,15,1.0,0.9375,0,[]
+synthetic,46,kl_quantile,20,16,0.8,1.0,3,"[""noise_09"", ""noise_02"", ""noise_12""]"
+synthetic,46,mutual_information,3,3,1.0,0.1875,0,[]
+synthetic,46,mutual_information,5,5,1.0,0.3125,0,[]
+synthetic,46,mutual_information,10,10,1.0,0.625,0,[]
+synthetic,46,mutual_information,15,14,0.9333333333333333,0.875,1,"[""noise_01""]"
+synthetic,46,mutual_information,20,15,0.75,0.9375,4,"[""noise_01"", ""noise_10"", ""noise_05"", ""noise_07""]"
+synthetic,46,anova_f,3,3,1.0,0.1875,0,[]
+synthetic,46,anova_f,5,5,1.0,0.3125,0,[]
+synthetic,46,anova_f,10,10,1.0,0.625,0,[]
+synthetic,46,anova_f,15,12,0.8,0.75,3,"[""noise_05"", ""noise_04"", ""noise_03""]"
+synthetic,46,anova_f,20,13,0.65,0.8125,7,"[""noise_05"", ""noise_04"", ""noise_03"", ""noise_06"", ""noise_02"", ""noise_11"", ""noise_12""]"
+synthetic,46,ks,3,3,1.0,0.1875,0,[]
+synthetic,46,ks,5,5,1.0,0.3125,0,[]
+synthetic,46,ks,10,10,1.0,0.625,0,[]
+synthetic,46,ks,15,15,1.0,0.9375,0,[]
+synthetic,46,ks,20,16,0.8,1.0,4,"[""noise_04"", ""noise_08"", ""noise_05"", ""noise_02""]"

@@ -2,10 +2,10 @@
 
 This iCog Labs AI internship project ranks numerical features by symmetric
 Kullback–Leibler (KL) divergence between their class-conditional distributions.
-The final evaluation will compare that ranking with Mutual Information, ANOVA
-F-test, and Kolmogorov–Smirnov, using feature selection fitted only on training
-data. M3 provides fitted top-k selection, robustness checks, and a full CPU
-stress benchmark.
+M4 compares KL rankings with Mutual Information, ANOVA F-test, and
+Kolmogorov–Smirnov, using training-only feature selection and held-out
+Random Forest evaluation. The earlier milestones include fitted top-k
+selection, robustness checks, and a full CPU stress benchmark.
 
 ## Setup
 
@@ -86,6 +86,29 @@ See the [M3 completion report](results/m3-report.md) for the recorded runs and
 artifact links. The benchmark generates one dataset at a time in an isolated
 worker and uses up to 200 MB of float32 feature payload per dataset. RSS also
 includes the Python process, loaded libraries, and ranking allocations.
+
+M4 runs five shared stratified 80/20 splits, with seeds 42 through 46. The
+primary benchmark prespecifies 20 bins and epsilon `1e-8`. The separate
+sensitivity runner measures rankings and stability using training rows only.
+Generate plots and additional descriptive tables from the two recorded runs.
+
+```sh
+M4_CHECKPOINTS=$(mktemp -d)
+for seed in 42 43 44 45 46; do
+    python -W error -m scripts.benchmark_m4 --checkpoint-dir "$M4_CHECKPOINTS" --seed "$seed"
+done
+python -W error -m scripts.benchmark_m4 --checkpoint-dir "$M4_CHECKPOINTS"
+python -W error -m scripts.sensitivity_m4
+python -W error -m scripts.plot_m4
+```
+
+If a run is interrupted, reuse the same temporary directory to resume from
+completed splits. The command without `--seed` assembles the final tables.
+
+`src.benchmarks.rank_method(X_train, y_train, method, ...)` returns the common
+`feature`, `score`, `rank` schema for `kl_equal_width`, `kl_quantile`,
+`mutual_information`, `anova_f`, and `ks`. The [M4 experimental report](results/m4-report.md)
+documents the protocol, observed results, and artifact locations.
 
 See the [implementation plan](docs/implementation-plan.md) for milestones and
 acceptance criteria.

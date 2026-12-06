@@ -51,36 +51,39 @@ will provide the numerical reference, comparison methods, and classifiers.
   Verify finite and complete rankings. Profile the full workload and preserve
   measured tables, figures, and reproduction commands.
 
-## M4 — Bin-count sensitivity and comparative benchmark
+## M4 — Sensitivity analysis and comparative benchmarking
 
-- Evaluate every integer bin count from 5 through 100 for both binning methods
-  on fixed splits. Record requested and effective bin counts, including the
-  effect of duplicate quantile edges.
-- Export tables and figures with feature-score or rank stability, recovery of
-  synthetic signals, and downstream F1 and ROC-AUC. Document the variation
-  across the range. Use training-only validation for any bin-count choice that
-  feeds the final held-out comparison.
+- Evaluate both KL strategies at 5, 10, 20, 30, 50, 75, and 100 requested bins
+  and sweep epsilon from `1e-2` through `1e-12` at 20 bins. Record complete
+  training rankings, requested and effective counts, timing, relative and
+  split-pair stability, and synthetic signal and noise summaries. Check sparse
+  and disjoint examples and quantify duplicate-edge collapse.
+- Use stratified 80/20 splits with seeds 42 through 46 on both datasets. Keep
+  all sensitivity work on training rows. Fix primary KL to 20 bins and
+  epsilon `1e-8` before evaluating held-out classification.
 
 - Compare KL, Mutual Information, ANOVA F-test, and two-sample
   Kolmogorov–Smirnov, plus all-feature and seeded random top-k baselines.
-- On both datasets, evaluate F1 and ROC-AUC with identical stratified splits,
-  seeds, classifiers, preprocessing, and top-k budgets for the ranking methods.
-  Use the same splits for the all-feature baseline. State the positive class
-  used for both metrics and export per-run and aggregate results.
+- Measure synthetic category recovery, top-k precision and recall, independent
+  noise selections, and between-method rank agreement. Rank KS by its statistic.
+- Compare Random Forest F1, ROC-AUC, accuracy, precision, recall, and runtime
+  at k = 3, 5, 10, 15, and 20, with a single all-feature baseline per split.
+  Average random draws within each split before aggregating. Include malignant
+  F1 and recall for Wisconsin. Export per-run and aggregate CSVs and figures.
 
-## M5 — Experimental verification and synthesis
+## M5 — Final notebook and synthesis
 
+- Deliver a notebook that runs from a fresh kernel with the pinned environment.
+  Explain the estimator, data, split protocol, reference checks, sensitivity,
+  comparative results, and limitations. Reuse the tested project modules.
 - Verify that preprocessing and selection are fitted inside each training
   split or fold, and that methods share splits, seeds, and feature budgets.
 - Consolidate sensitivity, classification, and scalability results. Explain
   signal recovery, redundant features, and differences across datasets and
   feature-selection methods using the recorded runs.
 
-## M6 — Final notebook and reproducibility
+## M6 — Reproducibility and submission checks
 
-- Deliver a notebook that runs from a fresh kernel with the pinned environment.
-  Explain the estimator, data, split protocol, reference checks, sensitivity,
-  comparative results, and limitations. Reuse the tested project modules.
 - Provide commands and configuration to regenerate tables and plots. Verify the
   documented commands, notebook execution, pytest, and Ruff before submission.
 

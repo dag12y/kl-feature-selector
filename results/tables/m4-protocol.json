@@ -1,0 +1,39 @@
+{
+  "split_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "test_fraction": 0.2,
+  "top_k": [
+    3,
+    5,
+    10,
+    15,
+    20
+  ],
+  "random_draws_per_split_and_k": 5,
+  "primary_kl": {
+    "n_bins": 20,
+    "epsilon": 1e-08
+  },
+  "random_forest": {
+    "n_estimators": 64,
+    "max_features": "sqrt",
+    "min_samples_leaf": 2,
+    "n_jobs": 1
+  },
+  "positive_class": 1,
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "python_version": "3.14.8",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "threadpoolctl": "3.8.0"
+  }
+}
