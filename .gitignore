@@ -1,0 +1,16 @@
+# Virtual environments and local configuration
+/.venv/
+/venv/
+.env
+
+# Python, test, and notebook caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Generated datasets
+/data/

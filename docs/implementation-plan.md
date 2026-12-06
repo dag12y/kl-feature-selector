@@ -1,0 +1,85 @@
+# Implementation plan
+
+The project evaluates whether symmetric KL divergence can identify numerical
+features with class-dependent distributions and how its rankings affect binary
+classification. The selector will use NumPy and pandas. SciPy and scikit-learn
+will provide the numerical reference, comparison methods, and classifiers.
+
+## M1 — Foundation and dataset preparation
+
+- Configure pytest, Ruff, and Git ignores. Document setup and seed conventions.
+- Return a reproducible 10,000 × 30 synthetic dataset with 5,000 observations per
+  class. Use the eight feature families specified in the assignment and describe
+  each feature's generating process and expected marginal signal in metadata.
+- Load the 569 × 30 Wisconsin Breast Cancer dataset with original feature names
+  and scikit-learn's encoding (`0` malignant, `1` benign).
+- Provide a configurable float32 stress generator with defaults of 50,000 ×
+  1,000. Exercise it only at reduced dimensions during M1.
+- Pass automated checks for dimensions, labels, class balance, reproducibility,
+  metadata, constants, and the expected signal and noise patterns.
+
+## M2 — Empirical distributions and symmetric KL
+
+- Build one set of edges per feature from the pooled training values. Implement
+  equal-width and quantile bins, with a documented policy for duplicate quantile
+  edges and constant columns.
+- Normalize each class histogram to probabilities, add `epsilon = 1e-8` to
+  every bin, and renormalize. With natural logarithms, define symmetric KL as
+  `(KL(P || Q) + KL(Q || P)) / 2`.
+- Compare both directional terms and their average against `scipy.stats.entropy`
+  on the same smoothed probabilities, with absolute error at most `1e-6`.
+  Test equal distributions, symmetry, empty bins, constants, and extreme values.
+- Document and test the chosen missing-value policy and validation of malformed
+  inputs, including absent classes, unsupported values, and invalid bin counts.
+
+## M3 — Feature selector and leakage checks
+
+- Implement a selector that fits per-feature KL scores and ranking on training
+  features and labels. Make ties deterministic and preserve feature names.
+- Test top-k selection and transformation using the fitted ranking. Changing
+  held-out data or labels must leave the training scores and selected names
+  unchanged. Verify that transformer and selector fitting stays inside each
+  training split or fold used for evaluation.
+- Check recovery of known synthetic feature families and behavior with redundant
+  features. Keep generating metadata separate from inputs to the selector.
+
+## M4 — Bin-count sensitivity
+
+- Evaluate every integer bin count from 5 through 100 for both binning methods
+  on fixed splits. Record requested and effective bin counts, including the
+  effect of duplicate quantile edges.
+- Export tables and figures with feature-score or rank stability, recovery of
+  synthetic signals, and downstream F1 and ROC-AUC. Document the variation
+  across the range. Use training-only validation for any bin-count choice that
+  feeds the final held-out comparison.
+
+## M5 — Benchmark and stress evaluation
+
+- Compare KL, Mutual Information, ANOVA F-test, and two-sample
+  Kolmogorov–Smirnov, plus all-feature and seeded random top-k baselines.
+- On both datasets, evaluate F1 and ROC-AUC with identical stratified splits,
+  seeds, classifiers, preprocessing, and top-k budgets for the ranking methods.
+  Use the same splits for the all-feature baseline. State the positive class
+  used for both metrics and export per-run and aggregate results.
+- Run the selector on the full 50,000 × 1,000 stress dataset. Report elapsed
+  time, peak memory, and execution environment. Verify that the run completes
+  with one finite score per column and record any resource limitations.
+
+## M6 — Final notebook and reproducibility
+
+- Deliver a notebook that runs from a fresh kernel with the pinned environment.
+  Explain the estimator, data, split protocol, reference checks, sensitivity,
+  comparative results, and limitations. Reuse the tested project modules.
+- Provide commands and configuration to regenerate tables and plots. Verify the
+  documented commands, notebook execution, pytest, and Ruff before submission.
+
+## Seed conventions
+
+- `src.datasets.DEFAULT_SEED` is `42`. Each generator creates its own
+  `numpy.random.default_rng(seed)` and shuffles balanced labels before drawing
+  class-conditional features. For odd sizes, class 0 receives the extra row.
+- Use `42` as the default experiment seed. Future experiments will persist split
+  and repeat seeds with their configuration, share splits and classifier seeds
+  across methods, and give random feature sampling its own local random stream.
+- Keep the dependency pins and record the runtime versions with experimental
+  outputs so runs can be reproduced in the same environment.
