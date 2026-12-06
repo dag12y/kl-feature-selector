@@ -35,20 +35,23 @@ will provide the numerical reference, comparison methods, and classifiers.
   Run preliminary checks at 20 bins on stratified training splits of both
   M1 datasets and report rankings, score summaries, runtime, and SciPy error.
 
-## M3 — Feature selector and leakage checks
+## M3 — Robustness, fitted selection, and CPU scaling
 
 - Build on the M2 training-only ranking to support fitted top-k selection.
 - Test top-k selection and transformation using the fitted ranking. Changing
   held-out data or labels must leave the training scores and selected names
-  unchanged. Verify that transformer and selector fitting stays inside each
-  training split or fold used for evaluation.
-- Check recovery of known synthetic feature families and behavior with redundant
-  features. Keep generating metadata separate from inputs to the selector.
-- Run the selector on the full 50,000 × 1,000 stress dataset. Report elapsed
-  time, peak memory, and execution environment. Verify one finite score per
-  column and record any resource limitations.
+  unchanged. Verify that transform projects the stored columns without labels
+  or re-estimation and handles equivalent reordered DataFrame schemas.
+- Record expected and actual behavior on both binning strategies for numerical
+  edge cases and invalid inputs. Compare valid scores with SciPy. Demonstrate
+  incompatible class-specific edges using pure-noise and separated examples.
+- Run both strategies at 20 bins on all five scaling shapes, up to the full
+  50,000 × 1,000 float32 dataset. Record generation and ranking wall time,
+  throughput, peak process RSS, execution environment, and score summaries.
+  Verify finite and complete rankings. Profile the full workload and preserve
+  measured tables, figures, and reproduction commands.
 
-## M4 — Bin-count sensitivity
+## M4 — Bin-count sensitivity and comparative benchmark
 
 - Evaluate every integer bin count from 5 through 100 for both binning methods
   on fixed splits. Record requested and effective bin counts, including the
@@ -58,14 +61,20 @@ will provide the numerical reference, comparison methods, and classifiers.
   across the range. Use training-only validation for any bin-count choice that
   feeds the final held-out comparison.
 
-## M5 — Comparative benchmark
-
 - Compare KL, Mutual Information, ANOVA F-test, and two-sample
   Kolmogorov–Smirnov, plus all-feature and seeded random top-k baselines.
 - On both datasets, evaluate F1 and ROC-AUC with identical stratified splits,
   seeds, classifiers, preprocessing, and top-k budgets for the ranking methods.
   Use the same splits for the all-feature baseline. State the positive class
   used for both metrics and export per-run and aggregate results.
+
+## M5 — Experimental verification and synthesis
+
+- Verify that preprocessing and selection are fitted inside each training
+  split or fold, and that methods share splits, seeds, and feature budgets.
+- Consolidate sensitivity, classification, and scalability results. Explain
+  signal recovery, redundant features, and differences across datasets and
+  feature-selection methods using the recorded runs.
 
 ## M6 — Final notebook and reproducibility
 

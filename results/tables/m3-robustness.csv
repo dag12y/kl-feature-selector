@@ -1,0 +1,29 @@
+case,strategy,requested_bins,effective_bins,pooled_empty_bins,score_nats,finite,input_valid,expected,observed,scipy_absolute_error,comparison_score_nats,status
+constant,equal_width,20,1,0,0.0,True,True,One effective bin and zero KL,"1 effective bins, 0 pooled empty, score 0 nats",0.0,,PASS
+constant,quantile,20,1,0,0.0,True,True,One effective bin and zero KL,"1 effective bins, 0 pooled empty, score 0 nats",0.0,,PASS
+nearly_constant,equal_width,20,20,18,36.84135413963391,True,True,A tiny but representable class shift produces positive KL,"20 effective bins, 18 pooled empty, score 36.8413541 nats",0.0,,PASS
+nearly_constant,quantile,20,2,0,36.84136077107752,True,True,A tiny but representable class shift produces positive KL,"2 effective bins, 0 pooled empty, score 36.8413608 nats",0.0,,PASS
+disjoint_classes,equal_width,20,20,14,34.73151426562959,True,True,Disjoint supports give a large finite divergence after smoothing,"20 effective bins, 14 pooled empty, score 34.7315143 nats",7.105427357601002e-15,,PASS
+disjoint_classes,quantile,20,20,0,32.23618505467962,True,True,Disjoint supports give a large finite divergence after smoothing,"20 effective bins, 0 pooled empty, score 32.2361851 nats",0.0,,PASS
+class_imbalance,equal_width,20,20,15,0.0,True,True,Identical class frequencies give zero KL at a 1000:1 ratio,"20 effective bins, 15 pooled empty, score 0 nats",0.0,,PASS
+class_imbalance,quantile,20,8,3,0.0,True,True,Identical class frequencies give zero KL at a 1000:1 ratio,"8 effective bins, 3 pooled empty, score 0 nats",0.0,,PASS
+extreme_outliers,equal_width,20,20,16,0.3125072268004725,True,True,Finite probabilities and score across the full float64 range,"20 effective bins, 16 pooled empty, score 0.312507227 nats",1.1102230246251565e-16,,PASS
+extreme_outliers,quantile,20,20,0,0.5202144616500273,True,True,Finite probabilities and score across the full float64 range,"20 effective bins, 0 pooled empty, score 0.520214462 nats",0.0,,PASS
+high_skew,equal_width,20,20,1,2.4968583505740405,True,True,Different lognormal shape yields detectable class divergence,"20 effective bins, 1 pooled empty, score 2.49685835 nats",0.0,,PASS
+high_skew,quantile,20,20,0,6.785997958954051,True,True,Different lognormal shape yields detectable class divergence,"20 effective bins, 0 pooled empty, score 6.78599796 nats",0.0,,PASS
+repeated_values,equal_width,20,20,18,0.2905771607973185,True,True,Quantiles collapse to one bin and zero KL. Equal width separates the rare value,"20 effective bins, 18 pooled empty, score 0.290577161 nats",0.0,,PASS
+repeated_values,quantile,20,1,0,0.0,True,True,Quantiles collapse to one bin and zero KL. Equal width separates the rare value,"1 effective bins, 0 pooled empty, score 0 nats",0.0,,PASS
+empty_bins,equal_width,20,20,18,36.84135413963391,True,True,"Equal width leaves 18 empty bins, quantiles leave none. Smoothing keeps all bins positive","20 effective bins, 18 pooled empty, score 36.8413541 nats",0.0,,PASS
+empty_bins,quantile,20,2,0,36.84136077107752,True,True,"Equal width leaves 18 empty bins, quantiles leave none. Smoothing keeps all bins positive","2 effective bins, 0 pooled empty, score 36.8413608 nats",0.0,,PASS
+missing_and_infinite,equal_width,20,20,0,0.5601447760177356,True,True,Agrees exactly with explicit row filtering,"20 effective bins, 0 pooled empty, score 0.560144776 nats, comparison 0.560144776 nats",2.220446049250313e-16,0.5601447760177356,PASS
+missing_and_infinite,quantile,20,20,0,0.517574333999951,True,True,Agrees exactly with explicit row filtering,"20 effective bins, 0 pooled empty, score 0.517574334 nats, comparison 0.517574334 nats",0.0,0.517574333999951,PASS
+pure_random_noise,equal_width,20,20,0,0.018796578102190105,True,True,Independent normal draws give a small sampling divergence,"20 effective bins, 0 pooled empty, score 0.0187965781 nats",0.0,,PASS
+pure_random_noise,quantile,20,20,0,0.008762710184462265,True,True,Independent normal draws give a small sampling divergence,"20 effective bins, 0 pooled empty, score 0.00876271018 nats",6.938893903907228e-18,,PASS
+swap_class_labels,equal_width,20,20,0,0.561185604052688,True,True,Swapping class labels preserves the score exactly,"20 effective bins, 0 pooled empty, score 0.561185604 nats, comparison 0.561185604 nats",1.1102230246251565e-16,0.561185604052688,PASS
+swap_class_labels,quantile,20,20,0,0.5193334238456484,True,True,Swapping class labels preserves the score exactly,"20 effective bins, 0 pooled empty, score 0.519333424 nats, comparison 0.519333424 nats",2.220446049250313e-16,0.5193334238456484,PASS
+no_finite_observations,equal_width,20,,,,,False,ValueError when every feature observation is removed,ValueError: no finite feature observations remain,,,PASS
+no_finite_observations,quantile,20,,,,,False,ValueError when every feature observation is removed,ValueError: no finite feature observations remain,,,PASS
+class_removed,equal_width,20,,,,,False,ValueError when filtering removes a whole class,ValueError: both classes must have finite feature observations,,,PASS
+class_removed,quantile,20,,,,,False,ValueError when filtering removes a whole class,ValueError: both classes must have finite feature observations,,,PASS
+missing_label,equal_width,20,,,,,False,ValueError for a missing label even on an excluded feature row,ValueError: target labels must be 0 or 1 without missing values,,,PASS
+missing_label,quantile,20,,,,,False,ValueError for a missing label even on an excluded feature row,ValueError: target labels must be 0 or 1 without missing values,,,PASS

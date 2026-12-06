@@ -1,0 +1,51 @@
+strategy,function,location,calls,self_seconds,cumulative_seconds
+equal_width,<method 'searchsorted' of 'numpy.ndarray' objects>,~:0,1000,4.660887968,4.660887968
+equal_width,_estimate_validated,distributions.py:141,1000,2.181845487,7.381668502
+equal_width,<method 'reduce' of 'numpy.ufunc' objects>,~:0,14006,0.154107033,0.154107033
+equal_width,<method 'astype' of 'numpy.ndarray' objects>,~:0,3001,0.086939286,0.086939286
+equal_width,_probability_vector,divergence.py:9,2000,0.071136185,0.16586524900000002
+equal_width,linspace,function_base.py:27,1000,0.053473631,0.08371846200000001
+equal_width,_unique1d,_arraysetops_impl.py:350,1000,0.051951290000000004,0.078662667
+equal_width,_shared_edges,distributions.py:102,1000,0.048416282000000005,0.33407182900000004
+equal_width,<built-in method builtins.isinstance>,~:0,35233,0.042363511,0.079356255
+equal_width,_smoothed_probabilities,distributions.py:125,1000,0.039799445,0.094623521
+equal_width,iget,managers.py:1241,1001,0.039587326,0.079428516
+equal_width,rank_features,selector.py:36,1,0.039515291,8.269667306
+equal_width,_getitem_lowerdim,indexing.py:1189,1000,0.038558633,0.275311336
+equal_width,symmetric_kl,divergence.py:30,1000,0.034637001,0.218612829
+equal_width,_wrapreduction_any_all,fromnumeric.py:86,4001,0.025894268,0.041152469000000004
+equal_width,<built-in method numpy.asarray>,~:0,4009,0.021133818000000002,0.139754714
+equal_width,__getattr__,generic.py:6419,2003,0.020141362000000003,0.08385521900000001
+equal_width,__array__,series.py:984,1001,0.01865518,0.037097780000000004
+equal_width,__getitem__,indexing.py:1327,1000,0.0186306,0.47815178700000005
+equal_width,_check,generic.py:40,13031,0.015607999000000001,0.021850967000000002
+equal_width,check_dict_or_set_indexers,indexing.py:3765,1001,0.015583325,0.026583222
+equal_width,_is_scalar_access,indexing.py:2332,1000,0.015537062,0.023397988
+equal_width,_getitem_tuple,indexing.py:2369,1000,0.015113751000000002,0.38761428400000003
+equal_width,_instancecheck,generic.py:45,13031,0.015093964000000001,0.036947007000000004
+equal_width,_can_hold_identifiers_and_holds_name,base.py:5742,2002,0.014543848000000002,0.058951961000000004
+quantile,<method 'partition' of 'numpy.ndarray' objects>,~:0,1000,4.139703405000001,4.139703405000001
+quantile,<method 'searchsorted' of 'numpy.ndarray' objects>,~:0,1000,3.90120293,3.90120293
+quantile,_estimate_validated,distributions.py:141,1000,1.6898831710000002,10.550345452
+quantile,<method 'reduce' of 'numpy.ufunc' objects>,~:0,20006,0.124144871,0.124144871
+quantile,_quantile,_function_base_impl.py:4727,1000,0.070201863,4.462254323000001
+quantile,<method 'astype' of 'numpy.ndarray' objects>,~:0,5001,0.066235055,0.066235055
+quantile,_unique1d,_arraysetops_impl.py:350,2000,0.053771825,0.104277253
+quantile,_probability_vector,divergence.py:9,2000,0.053527538000000006,0.125050831
+quantile,<method 'flatten' of 'numpy.ndarray' objects>,~:0,3000,0.053044151000000005,0.053044151000000005
+quantile,_lerp,_function_base_impl.py:4595,1000,0.043781729000000005,0.043781729000000005
+quantile,_shared_edges,distributions.py:102,1000,0.042260847000000004,4.81385225
+quantile,linspace,function_base.py:27,1000,0.041093257,0.06352719200000001
+quantile,_get_indexes,_function_base_impl.py:4692,1000,0.038195271,0.06337414000000001
+quantile,<built-in method builtins.isinstance>,~:0,35233,0.033941990000000005,0.062034547
+quantile,iget,managers.py:1241,1001,0.030562725000000002,0.061173169000000006
+quantile,_wrapreduction_any_all,fromnumeric.py:86,5001,0.030060405000000002,0.05876080400000001
+quantile,rank_features,selector.py:36,1,0.029954009,11.235421763000002
+quantile,_getitem_lowerdim,indexing.py:1189,1000,0.029311428,0.21256044300000002
+quantile,_smoothed_probabilities,distributions.py:125,1000,0.028612962000000002,0.06766095500000001
+quantile,symmetric_kl,divergence.py:30,1000,0.025372507000000002,0.164869343
+quantile,<built-in method numpy._core._multiarray_umath._unique_hash>,~:0,2000,0.020716209000000003,0.020716209000000003
+quantile,any,fromnumeric.py:2474,5000,0.016367416000000003,0.07510962
+quantile,<built-in method numpy.asarray>,~:0,4009,0.015888249,0.10676755900000001
+quantile,__getattr__,generic.py:6419,2003,0.015266646000000002,0.064651282
+quantile,__getitem__,indexing.py:1327,1000,0.013890784000000002,0.37202048000000004

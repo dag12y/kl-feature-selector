@@ -5,10 +5,11 @@ import pandas as pd
 import pytest
 from pandas.testing import assert_frame_equal
 
+from src import selector as selector_module
 from src.datasets import generate_stress_dataset, generate_synthetic_dataset
 from src.distributions import estimate_distributions
 from src.divergence import symmetric_kl
-from src.selector import rank_features
+from src.selector import KLFeatureSelector, rank_features
 
 
 def test_ranking_is_sorted_and_ties_keep_dataframe_column_order() -> None:
@@ -143,3 +144,158 @@ def test_errors_name_the_affected_feature(
     X = pd.DataFrame({"valid": [0, 1], "problem": bad_column})
     with pytest.raises(error, match=f"Feature 'problem'.*{message}"):
         rank_features(X, [0, 1])
+
+
+@pytest.fixture
+def training_split() -> tuple[pd.DataFrame, pd.Series]:
+    X = pd.DataFrame(
+        {
+            "z_signal": [0, 0, 2, 2],
+            "constant": [1] * 4,
+            "a_signal": [0, 0, 2, 2],
+        },
+        index=[9, 2, 4, 7],
+    )
+    return X, pd.Series([0, 0, 1, 1], index=X.index)
+
+
+def test_fit_transform_uses_the_same_projection_on_train_and_test(
+    training_split,
+) -> None:
+    X_train, y_train = training_split
+    X_test = pd.DataFrame(
+        {
+            "constant": [2.0, 2.0],
+            "a_signal": [4.0, 3.0],
+            "z_signal": [np.nan, -1.0],
+        },
+        index=[61, 32],
+    )
+    selector = KLFeatureSelector(2, n_bins=2)
+    selected_train = selector.fit_transform(X_train, y_train)
+    names = ["z_signal", "a_signal"]
+
+    assert selector.selected_features_ == tuple(names)
+    assert selector.selected_indices_ == (0, 2)
+    assert selector.selected_scores_ == tuple(
+        selector.ranking_["score"].head(2)
+    )
+    assert selector.n_features_in_ == 3
+    assert selector.feature_names_in_.equals(X_train.columns)
+    assert_frame_equal(selected_train, X_train.loc[:, names])
+    assert_frame_equal(selector.transform(X_test), X_test.loc[:, names])
+
+
+def test_held_out_labels_and_distribution_changes_leave_fit_unchanged(
+    training_split,
+) -> None:
+    X_train, y_train = training_split
+    X_test = X_train.set_axis([10, 11, 12, 13]).copy()
+    y_test = pd.Series([0, 0, 1, 1], index=X_test.index)
+    selector = KLFeatureSelector(1, n_bins=2).fit(X_train, y_train)
+    original_ranking = selector.ranking_.copy()
+    original_names = selector.selected_features_
+    original_test = selector.transform(X_test)
+
+    # Changing these labels destroys the class separation in the held-out data.
+    y_test.iloc[1:3] = [1, 0]
+    reestimated = rank_features(X_test, y_test, n_bins=2)
+    assert reestimated["score"].eq(0.0).all()
+    assert_frame_equal(original_test, selector.transform(X_test))
+    assert selector.selected_features_ == original_names
+    assert_frame_equal(original_ranking, selector.ranking_, check_exact=True)
+
+    X_test.loc[:, "z_signal"] = -1_000_000
+    X_test.loc[:, "constant"] = [0, 100, 0, 100]
+    assert (
+        rank_features(X_test, y_test, n_bins=2).loc[0, "feature"] == "constant"
+    )
+    assert_frame_equal(selector.transform(X_test), X_test.loc[:, ["z_signal"]])
+    assert selector.selected_features_ == original_names
+    assert_frame_equal(original_ranking, selector.ranking_, check_exact=True)
+
+
+def test_only_fit_calls_rank_features(training_split, monkeypatch) -> None:
+    X, y = training_split
+    calls = []
+
+    def tracked_rank(*args, **kwargs):
+        calls.append(args[:2])
+        return rank_features(*args, **kwargs)
+
+    monkeypatch.setattr(selector_module, "rank_features", tracked_rank)
+    fitted = KLFeatureSelector(2)
+    fitted.fit_transform(X, y)
+    fitted.transform(X)
+    fitted.transform(X.iloc[:0])
+    assert len(calls) == 1
+    assert calls[0][0] is X and calls[0][1] is y
+
+
+def test_repeated_fits_are_deterministic_for_numpy(training_split) -> None:
+    frame, labels = training_split
+    X, y = frame.to_numpy(), labels.to_numpy()
+    selector = KLFeatureSelector(np.int64(2), strategy="quantile")
+    first = selector.fit_transform(X, y)
+    ranking = selector.ranking_.copy()
+    indices = selector.selected_indices_
+    scores = selector.selected_scores_
+
+    assert selector.fit(X, y) is selector
+    assert selector.feature_names_in_ is None
+    assert selector.selected_features_ == ("feature_0000", "feature_0002")
+    assert selector.selected_indices_ == indices == (0, 2)
+    assert selector.selected_scores_ == scores
+    assert_frame_equal(selector.ranking_, ranking, check_exact=True)
+    np.testing.assert_array_equal(first, X[:, [0, 2]])
+    np.testing.assert_array_equal(selector.transform(X[:2]), X[:2, [0, 2]])
+
+
+def test_fitted_selector_preserves_multi_index_columns(training_split) -> None:
+    X, y = training_split
+    X.columns = pd.MultiIndex.from_tuples([("a", 1), ("a", 2), ("b", 1)])
+    selector = KLFeatureSelector(2).fit(X, y)
+    result = selector.transform(X.iloc[:, [2, 1, 0]])
+
+    assert selector.selected_features_ == (("a", 1), ("b", 1))
+    assert_frame_equal(result, X.iloc[:, [0, 2]])
+
+
+@pytest.mark.parametrize(
+    ("k", "error"),
+    [(0, ValueError), (4, ValueError), (True, TypeError), (2.0, TypeError)],
+)
+def test_fitted_selector_validates_k(training_split, k, error) -> None:
+    with pytest.raises(error, match="k must be"):
+        KLFeatureSelector(k).fit(*training_split)
+
+
+def test_transform_requires_a_successful_fit() -> None:
+    with pytest.raises(ValueError, match="fitted before transform"):
+        KLFeatureSelector(1).transform(np.ones((4, 1)))
+
+
+def test_transform_reports_incompatible_dataframe_schema(
+    training_split,
+) -> None:
+    X, y = training_split
+    fitted = KLFeatureSelector(1).fit(X, y)
+    with pytest.raises(ValueError, match="Missing columns.*constant"):
+        fitted.transform(X.drop(columns="constant"))
+    with pytest.raises(ValueError, match="Unexpected columns.*extra"):
+        fitted.transform(X.assign(extra=1))
+    with pytest.raises(ValueError, match="names must be unique"):
+        fitted.transform(X.set_axis(["a", "a", "b"], axis=1))
+    with pytest.raises(TypeError, match="same input type"):
+        fitted.transform(X.to_numpy())
+
+
+def test_transform_reports_incompatible_numpy_schema(training_split) -> None:
+    X, y = training_split
+    fitted = KLFeatureSelector(1).fit(X.to_numpy(), y.to_numpy())
+    with pytest.raises(ValueError, match="must have 3 columns"):
+        fitted.transform(np.ones((2, 2)))
+    with pytest.raises(ValueError, match="two-dimensional"):
+        fitted.transform(np.ones(3))
+    with pytest.raises(TypeError, match="same input type"):
+        fitted.transform(X)

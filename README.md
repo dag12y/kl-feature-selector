@@ -4,7 +4,8 @@ This iCog Labs AI internship project ranks numerical features by symmetric
 Kullback–Leibler (KL) divergence between their class-conditional distributions.
 The final evaluation will compare that ranking with Mutual Information, ANOVA
 F-test, and Kolmogorov–Smirnov, using feature selection fitted only on training
-data. M2 provides the KL ranking API and preliminary training-split checks.
+data. M3 provides fitted top-k selection, robustness checks, and a full CPU
+stress benchmark.
 
 ## Setup
 
@@ -14,7 +15,7 @@ activate the supplied `.venv` or recreate it with `python3.14 -m venv .venv`.
 ```sh
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pytest
+python -m pytest -W error
 python -m ruff check .
 python -m ruff format --check .
 ```
@@ -43,6 +44,7 @@ directory if saved locally. Tests exercise the stress generator at reduced size.
 | `src.distributions.estimate_distributions(feature, target, n_bins=20, *, strategy="equal_width", epsilon=1e-8)` | Two float64 probability vectors `(P, Q)` on pooled edges for classes 0 and 1. |
 | `src.divergence.symmetric_kl(p, q)` | Jeffreys divergence in nats, the sum of the two directional KL divergences. |
 | `src.selector.rank_features(X, y, n_bins=20, *, strategy="equal_width", epsilon=1e-8)` | DataFrame with `feature`, `score`, and one-based `rank`. Ties retain input column order. |
+| `src.selector.KLFeatureSelector(k, n_bins=20, *, strategy="equal_width", epsilon=1e-8)` | Fitted top-k projection for DataFrames and arrays. |
 
 Pass **training data only** to `rank_features`. Use `strategy="equal_width"`
 or `strategy="quantile"`. Labels must be aligned 0/1 values with both classes
@@ -51,12 +53,39 @@ with their labels. Ranking raises an error naming the feature if this leaves
 either class empty. The [theory and validation guide](docs/theory.md) details
 the estimator, input requirements, and limits.
 
+```python
+from src.selector import KLFeatureSelector
+
+selector = KLFeatureSelector(k=10, strategy="quantile")
+selected_train = selector.fit_transform(X_train, y_train)
+selected_test = selector.transform(X_test)
+```
+
+`fit` returns the selector and stores `ranking_`, `selected_features_`,
+`selected_indices_`, `selected_scores_`, `n_features_in_`, and
+`feature_names_in_`. Selection follows rank order. For a fitted DataFrame,
+`transform` accepts the original column names in any order and preserves the
+row index. For a fitted array it requires the fitted width and assumes the
+same column positions. Transform projects columns and leaves their values and
+missing entries as supplied.
+
+## Reproduce the experiments
+
 Run the [M2 smoke experiment](results/m2-smoke.md) with the pinned environment
-to reproduce the training splits, rankings, and SciPy comparisons.
+to reproduce the training splits, rankings, and SciPy comparisons. The M3
+commands regenerate the robustness results and incompatible-bin figure, then
+the CPU stress benchmark, scaling plots, and machine metadata.
 
 ```sh
 python -m scripts.smoke_m2
+python -m scripts.robustness_m3
+python -m scripts.benchmark_m3
 ```
+
+See the [M3 completion report](results/m3-report.md) for the recorded runs and
+artifact links. The benchmark generates one dataset at a time in an isolated
+worker and uses up to 200 MB of float32 feature payload per dataset. RSS also
+includes the Python process, loaded libraries, and ranking allocations.
 
 See the [implementation plan](docs/implementation-plan.md) for milestones and
 acceptance criteria.
