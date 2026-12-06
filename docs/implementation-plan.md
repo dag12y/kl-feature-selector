@@ -71,7 +71,7 @@ will provide the numerical reference, comparison methods, and classifiers.
   Average random draws within each split before aggregating. Include malignant
   F1 and recall for Wisconsin. Export per-run and aggregate CSVs and figures.
 
-## M5 — Final notebook and synthesis
+## M5 — Final notebook, documentation, and submission preparation
 
 - Deliver a notebook that runs from a fresh kernel with the pinned environment.
   Explain the estimator, data, split protocol, reference checks, sensitivity,
@@ -81,11 +81,15 @@ will provide the numerical reference, comparison methods, and classifiers.
 - Consolidate sensitivity, classification, and scalability results. Explain
   signal recovery, redundant features, and differences across datasets and
   feature-selection methods using the recorded runs.
+- Publish the theory answers, final experimental report, and submission
+  checklist in `docs/`. Document setup and reruns in the README. Execute the
+  notebook and verify test, lint, and artifact integrity before committing.
 
-## M6 — Reproducibility and submission checks
+## M6 — Presentation and handoff
 
-- Provide commands and configuration to regenerate tables and plots. Verify the
-  documented commands, notebook execution, pytest, and Ruff before submission.
+- Use the executed notebook to demonstrate the live calculation and walk
+  through the recorded findings, trade-offs, and limitations. Submit the
+  verified repository and presentation artifacts as instructed.
 
 ## Seed conventions
 

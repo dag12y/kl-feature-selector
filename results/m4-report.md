@@ -177,7 +177,7 @@ and the individual random draws.
 | All features | 0.8396 ± 0.0057 | 0.9118 ± 0.0073 | 0.9669 ± 0.0099 | 0.9872 ± 0.0101 |
 
 At k = 15, both KL variants selected identical sets on every synthetic split
-and achieved F1 `0.8450 ± 0.0069` and ROC-AUC `0.9155 ± 0.0084`. They exceeded
+and achieved F1 `0.8450 ± 0.0068` and ROC-AUC `0.9155 ± 0.0084`. They exceeded
 the all-feature run on both metrics in all five splits. The mean paired gains
 were `+0.00545` F1 and `+0.00362` ROC-AUC. KS at k = 15 also exceeded the
 all-feature mean on both metrics. At k = 5, quantile KL gained 0.0162 mean
