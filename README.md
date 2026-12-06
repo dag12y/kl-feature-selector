@@ -1,10 +1,10 @@
 # KL Divergence Feature Selection
 
-This iCog Labs AI internship project will rank numerical features by symmetric
+This iCog Labs AI internship project ranks numerical features by symmetric
 Kullback–Leibler (KL) divergence between their class-conditional distributions.
 The final evaluation will compare that ranking with Mutual Information, ANOVA
 F-test, and Kolmogorov–Smirnov, using feature selection fitted only on training
-data. The current milestone (M1) provides the datasets and development checks.
+data. M2 provides the KL ranking API and preliminary training-split checks.
 
 ## Setup
 
@@ -35,6 +35,28 @@ Both generators use a local NumPy random generator with seed `42` by default.
 Pass an explicit seed for another reproducible run and use the pinned versions
 to reproduce exact values. Generated datasets belong under the ignored `data/`
 directory if saved locally. Tests exercise the stress generator at reduced size.
+
+## KL ranking API
+
+| Function | Output |
+| --- | --- |
+| `src.distributions.estimate_distributions(feature, target, n_bins=20, *, strategy="equal_width", epsilon=1e-8)` | Two float64 probability vectors `(P, Q)` on pooled edges for classes 0 and 1. |
+| `src.divergence.symmetric_kl(p, q)` | Jeffreys divergence in nats, the sum of the two directional KL divergences. |
+| `src.selector.rank_features(X, y, n_bins=20, *, strategy="equal_width", epsilon=1e-8)` | DataFrame with `feature`, `score`, and one-based `rank`. Ties retain input column order. |
+
+Pass **training data only** to `rank_features`. Use `strategy="equal_width"`
+or `strategy="quantile"`. Labels must be aligned 0/1 values with both classes
+present. For each feature, missing values and infinities are excluded together
+with their labels. Ranking raises an error naming the feature if this leaves
+either class empty. The [theory and validation guide](docs/theory.md) details
+the estimator, input requirements, and limits.
+
+Run the [M2 smoke experiment](results/m2-smoke.md) with the pinned environment
+to reproduce the training splits, rankings, and SciPy comparisons.
+
+```sh
+python -m scripts.smoke_m2
+```
 
 See the [implementation plan](docs/implementation-plan.md) for milestones and
 acceptance criteria.

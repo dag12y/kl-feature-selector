@@ -18,30 +18,35 @@ will provide the numerical reference, comparison methods, and classifiers.
 - Pass automated checks for dimensions, labels, class balance, reproducibility,
   metadata, constants, and the expected signal and noise patterns.
 
-## M2 — Empirical distributions and symmetric KL
+## M2 — Empirical distributions, symmetric KL, and ranking
 
 - Build one set of edges per feature from the pooled training values. Implement
   equal-width and quantile bins, with a documented policy for duplicate quantile
   edges and constant columns.
 - Normalize each class histogram to probabilities, add `epsilon = 1e-8` to
   every bin, and renormalize. With natural logarithms, define symmetric KL as
-  `(KL(P || Q) + KL(Q || P)) / 2`.
-- Compare both directional terms and their average against `scipy.stats.entropy`
-  on the same smoothed probabilities, with absolute error at most `1e-6`.
+  the Jeffreys divergence `KL(P || Q) + KL(Q || P)`.
+- Compare the vectorized score against the sum of the two directions from
+  `scipy.stats.entropy`, with absolute error at most `1e-6`.
   Test equal distributions, symmetry, empty bins, constants, and extreme values.
 - Document and test the chosen missing-value policy and validation of malformed
   inputs, including absent classes, unsupported values, and invalid bin counts.
+- Rank training features with deterministic ties and preserved column names.
+  Run preliminary checks at 20 bins on stratified training splits of both
+  M1 datasets and report rankings, score summaries, runtime, and SciPy error.
 
 ## M3 — Feature selector and leakage checks
 
-- Implement a selector that fits per-feature KL scores and ranking on training
-  features and labels. Make ties deterministic and preserve feature names.
+- Build on the M2 training-only ranking to support fitted top-k selection.
 - Test top-k selection and transformation using the fitted ranking. Changing
   held-out data or labels must leave the training scores and selected names
   unchanged. Verify that transformer and selector fitting stays inside each
   training split or fold used for evaluation.
 - Check recovery of known synthetic feature families and behavior with redundant
   features. Keep generating metadata separate from inputs to the selector.
+- Run the selector on the full 50,000 × 1,000 stress dataset. Report elapsed
+  time, peak memory, and execution environment. Verify one finite score per
+  column and record any resource limitations.
 
 ## M4 — Bin-count sensitivity
 
@@ -53,7 +58,7 @@ will provide the numerical reference, comparison methods, and classifiers.
   across the range. Use training-only validation for any bin-count choice that
   feeds the final held-out comparison.
 
-## M5 — Benchmark and stress evaluation
+## M5 — Comparative benchmark
 
 - Compare KL, Mutual Information, ANOVA F-test, and two-sample
   Kolmogorov–Smirnov, plus all-feature and seeded random top-k baselines.
@@ -61,9 +66,6 @@ will provide the numerical reference, comparison methods, and classifiers.
   seeds, classifiers, preprocessing, and top-k budgets for the ranking methods.
   Use the same splits for the all-feature baseline. State the positive class
   used for both metrics and export per-run and aggregate results.
-- Run the selector on the full 50,000 × 1,000 stress dataset. Report elapsed
-  time, peak memory, and execution environment. Verify that the run completes
-  with one finite score per column and record any resource limitations.
 
 ## M6 — Final notebook and reproducibility
 
