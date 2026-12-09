@@ -21,7 +21,7 @@ value. For $P=(1/2,1/2)$ and $Q=(3/4,1/4)$, the two directions are about
 0.143841 and 0.130812 nats. Directional KL can be useful when one distribution
 is a designated reference. The ranking here measures class separation, so
 the score should remain the same when the label encoding is swapped.
-[Kullback and Leibler](https://doi.org/10.1214/aoms/1177729694) · [Cover and Thomas](https://onlinelibrary.wiley.com/doi/book/10.1002/047174882X)
+[Kullback and Leibler](https://doi.org/10.1214/aoms/1177729694) · [Cover and Thomas](https://www.wiley.com/en-us/elements-of-information-theory-2nd-edition-p-9780471241959)
 
 The project uses the unhalved Jeffreys divergence with natural logarithms.
 
@@ -32,12 +32,32 @@ $$
 
 The logarithm is strictly increasing, so each product is nonnegative and
 the sum is zero exactly when the positive PMFs agree. Jeffreys divergence
-is symmetric but violates the triangle inequality. For
-$A=(0.9,0.1)$, $B=(0.5,0.5)$, and $C=(0.1,0.9)$,
-$J(A,C)=1.6\log 9>J(A,B)+J(B,C)=0.8\log 9$.
-Directional KL also fails symmetry. The implementation calculates the two
-logs separately, which avoids overflow from forming large probability ratios.
+is symmetric and can still violate the triangle inequality. The implementation
+calculates the two logs separately to avoid overflow from forming large
+probability ratios.
 [Divergence implementation](../src/divergence.py) · [Verification tests](../tests/test_divergence.py)
+
+### Slide 12 worked example
+
+For Bernoulli coins with heads probabilities $p$ and $q$, write $D(p\|q)$
+for the directional KL divergence between $(p,1-p)$ and $(q,1-q)$.
+
+$$
+D(p\|q)=p\ln(p/q)+(1-p)\ln((1-p)/(1-q)).
+$$
+
+For example, $D(0.1\|0.5)=0.1\ln(0.2)+0.9\ln(1.8)\approx0.368064$ nats.
+
+| Heads probabilities $(p,q)$ | $D(p\Vert q)$ (nats) | $D(q\Vert p)$ (nats) |
+| --- | ---: | ---: |
+| 0.1 and 0.5 | 0.368064 | 0.510826 |
+| 0.5 and 0.9 | 0.510826 | 0.368064 |
+| 0.1 and 0.9 | 1.757780 | 1.757780 |
+
+The first row shows asymmetry. For the triangle inequality, the direct term
+$D(0.1\|0.9)\approx1.757780$ exceeds the sum
+$D(0.1\|0.5)+D(0.5\|0.9)\approx0.878890$. Jeffreys divergence also fails for
+these coins. Its direct term is $1.6\ln 9$ and the two-leg sum is $0.8\ln 9$.
 
 ## 2. What happens when $Q_i=0$ and $P_i>0$?
 
@@ -86,10 +106,15 @@ or class-exclusive bins dominate a ranking.
 
 Both strategies fit one edge array from pooled finite training observations.
 Every histogram coordinate then describes the same interval in both classes.
+In slide 13's noise case, the population divergence is zero because both
+classes have the same law. A finite sample can give a small positive score on
+shared edges. With independent edges, the same bin index can cover different
+intervals. The recorded four-bin illustration gave 0.176219 nats on independent
+edges and 0.001423 nats on shared edges for draws from the same standard normal.
 Independent edges can conceal complete separation. Classes `[0, 1, 2, 3]`
 and `[100, 101, 102, 103]` each yield four counts of one when binned
 independently. Taken on common edges, the class counts occupy disjoint bins.
-[Misaligned-bin experiment](../results/figures/m3-misaligned-binning.png)
+[Misaligned-bin figure](../results/figures/m3-misaligned-binning.png) · [Scores and edges](../results/tables/m3-misaligned-binning.csv)
 
 Equal width places evenly spaced edges between the pooled minimum and maximum.
 It preserves widths in feature units, which can expose shifts at particular
@@ -116,6 +141,16 @@ scoring recovered the distinction at 50 and 100 requested bins, where the
 quantile grid interpolated across the discrete jump. Inspect effective bins
 and use equal width as a check for rare levels or tail-driven signals.
 [Edge-collapse figure](../results/figures/m4-bin-controlled-collapse.png)
+
+### Bin-count bias and variance
+
+Coarse bins can merge intervals where the classes differ, creating
+discretization bias. Finer bins can separate those intervals, but fewer
+observations per bin make the empirical masses more variable and class-empty
+bins more common. The 20-bin reference limited noise-score inflation
+relative to 100 bins in the recorded sweep. The synthetic quantile median
+noise score, averaged across splits, rose from 0.00862 to 0.05049 nats.
+[Sensitivity summaries](../results/tables/m4-bin-sensitivity-summary.csv)
 
 ## API and validation policies
 

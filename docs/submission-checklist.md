@@ -1,43 +1,39 @@
 # Submission checklist
 
-The original iCog Labs training assignment is not present in this checkout.
-This audit uses the requirements documented in the
-[implementation plan](implementation-plan.md) and the M5 deliverables.
+This checklist follows the 22-slide iCog AI Internship training deck
+*KL_Divergence_Intern_Deck (2).pptx* by Kirubel Abiyu. Slide numbers refer to
+that deck. Notebook section numbers refer to the
+[executed demonstration](../notebooks/kl_feature_selection.ipynb).
 
-| Requirement | Verification and evidence |
-| --- | --- |
-| Answer all written theory questions | [Theory](theory.md) explains symmetry, the zero-probability limit, and equal width versus equal frequency on skewed data with measured examples. Notebook §2 introduces the underlying definitions. |
-| Provide three required functions | [`estimate_distributions`](../src/distributions.py), [`symmetric_kl`](../src/divergence.py), and [`rank_features`](../src/selector.py) are demonstrated with the production imports in notebook §4. |
-| Implement the core with NumPy and pandas | The [distribution](../src/distributions.py), [divergence](../src/divergence.py), and [ranking](../src/selector.py) modules keep scoring and selection free of SciPy and scikit-learn. External implementations are isolated in [benchmark adapters](../src/benchmarks.py) and verification code. |
-| Use shared histogram bins | Both strategies fit pooled training edges. [Histogram tests](../tests/test_distributions.py) and the [misaligned-bin experiment](../results/figures/m3-misaligned-binning.png) show why both classes need the same intervals. Notebook §§4–5 reproduce and explain the distinction. |
-| Apply additive probability smoothing | [Distribution estimator](../src/distributions.py) normalizes each class, adds epsilon, and renormalizes. [Theory §2](theory.md) distinguishes this from fixed count pseudocounts. [Epsilon sweep](../results/tables/m4-epsilon-sensitivity-results.csv) verifies behavior across six values. |
-| Agree with SciPy within `1e-6` | [Tests](../tests/test_divergence.py) compare against both directional SciPy calls. The largest recorded [robustness discrepancy](../results/tables/m3-robustness.csv) was `7.105e-15` nats. Notebook §5 executes an independent live check. |
-| Handle edge cases | [Histogram tests](../tests/test_distributions.py) and [28 robustness checks](../results/tables/m3-robustness.csv) cover constants, empty bins, disjoint supports, outliers, imbalance, missing or invalid values, duplicate edges, and label swapping. |
-| Analyze bin counts from 5 to 100 | Both strategies were evaluated at the specified grid of **5, 10, 20, 30, 50, 75, and 100**. [Full rankings](../results/tables/m4-bin-sensitivity-rankings.csv) and [summaries](../results/tables/m4-bin-sensitivity-summary.csv) include effective bins, score distributions, and rank stability. Notebook §6 explains the trade-off. |
-| Compare at least two alternatives | [Adapters and their tests](../tests/test_benchmarks.py) cover MI, ANOVA F, and two-sample KS ranked by its statistic. [Complete rankings](../results/tables/m4-alternative-method-rankings.csv) and notebook §7 compare them with both KL variants. |
-| Report downstream F1 and ROC-AUC | [Individual classifier results](../results/tables/m4-classifier-runs.csv) and [split summaries](../results/tables/m4-classifier-summary.csv) report both metrics, accuracy, precision, recall, and Wisconsin malignant-class metrics. See notebook §8. |
-| Compare methods fairly | The [split manifest](../results/tables/m4-splits.csv) and [protocol](../results/tables/m4-protocol.json) record shared splits, fixed classifiers, matching feature budgets, random draws, and the all-feature baseline. [Leakage tests](../tests/test_selector.py) and [benchmark tests](../tests/test_benchmarks.py) verify training-only ranking and held-out projection. |
-| Run the full 50,000 × 1,000 test | [Stress runs](../results/tables/m3-stress-benchmark.csv) record warmups, CPU measurements, RSS, and 1,000 finite scores for both strategies. [Scaling data](../results/tables/m3-scaling-benchmark.csv) and the [machine metadata](../results/tables/m3-environment.json) support notebook §9. |
-| Reproduce results | [README commands](../README.md#reproduce-the-results), [pinned requirements](../requirements.txt), split manifests and experiment scripts are included. Primary benchmark rows preserve seeds, exact selections, and timing. |
-| Provide modular, documented code | [Source modules](../src/) separate estimation, scoring, ranking, data generation, and benchmarking. The public functions and fitted selector are documented. |
-| Prepare a presentation artifact | The [executed notebook](../notebooks/kl_feature_selection.ipynb) includes all ten sections, live checks and saved figures. The [final report](final-report.md) links findings to original tables and plots. |
+| Slides | Requirement | Status | Evidence |
+| --- | --- | --- | --- |
+| 5–7, 12, 21 | Explain KL as excess expected log loss, show asymmetry and a triangle inequality violation, and solve all six directional coin calculations | PASS | Notebook §2 and [theory §1](theory.md#1-why-use-symmetric-kl-for-feature-selection) include the KL formula, the six coin scores in nats, and counterexamples for both directional KL and Jeffreys divergence. |
+| 7, 14 | Explain why binary ranking uses symmetric KL | PASS | Notebook §2 and [theory §1](theory.md#1-why-use-symmetric-kl-for-feature-selection) define the unhalved Jeffreys sum and explain why exchanging labels preserves the score and ranking. |
+| 8, 13, 17 | Demonstrate the misaligned-bin trap and explain the expected noise score | PASS | Notebook §5 explains why corresponding indices must represent the same interval. The recorded four-bin illustration shows inflation for samples from the same distribution and suppression for separated classes. [Scores and edges](../results/tables/m3-misaligned-binning.csv) · [Figure](../results/figures/m3-misaligned-binning.png) |
+| 9, 14, 17 | Derive the positive-mass, zero-reference limit, smooth and renormalize, and justify epsilon empirically | PASS | [Theory §2](theory.md) and notebook §§2 and 6 cover the limit, probability smoothing, and the small common floor at `1e-8`. [Six-value epsilon sweep](../results/tables/m4-epsilon-sensitivity-summary.csv) · [Controlled examples](../results/tables/m4-sensitivity-controlled.csv) |
+| 14, 17, 21 | Compare equal-width and equal-frequency bins on skewed data and justify the reference settings | PASS | [Theory §3](theory.md#3-equal-width-versus-equal-frequency-on-skewed-data), notebook §6, and the [final discussion](final-report.md#discussion) explain skew, outliers, repeated values, and the 20-bin reference. [Skew-feature ranks](../results/tables/m4-bin-sensitivity-rankings.csv) · [Effective-bin plot](../results/figures/m4-bin-controlled-collapse.png) |
+| 15, 17, 21 | Implement shared-bin `estimate_distributions(feature, target, n_bins)` with independent class normalization, positive smoothing, and renormalization | PASS | Notebook §4 shows the empirical and smoothed PMFs. [Estimator](../src/distributions.py) · [Tests against NumPy histograms and direct PMF checks](../tests/test_distributions.py) |
+| 15, 17, 21 | Implement vectorized `symmetric_kl(p, q)` in NumPy, using SciPy entropy only for verification within `1e-6` | PASS | Notebook §5 verifies both directional terms against SciPy. The maximum recorded absolute difference was `7.105e-15` nats. [Scorer](../src/divergence.py) · [Verification tests](../tests/test_divergence.py) · [Recorded checks](../results/tables/m3-robustness.csv) |
+| 15, 17, 21 | Implement descending `rank_features(X, y, n_bins)` with deterministic ties and keep the core in NumPy and pandas | PASS | The ranker applies vectorized per-column estimation and scoring, then uses a stable descending sort. Notebook §4 demonstrates the production API. [Ranker and fitted selector](../src/selector.py) · [Ranking tests](../tests/test_selector.py) |
+| 17, 21 | Verify finite scores for constants, empty bins, and outliers, and handle missing and invalid inputs | PASS | Constants score zero, empty bins receive positive mass, and feature nonfinites are filtered with their labels. Invalid inputs raise documented errors. The recorded checks cover 22 valid strategy-case combinations and six expected exceptions. [Validation policy](theory.md#api-and-validation-policies) · [Tests](../tests/test_distributions.py) · [Robustness CSV](../results/tables/m3-robustness.csv) |
+| 17 | Inspect dataset shapes, dtypes, missing values, constant columns, and class balance, and check independent-noise controls | PASS | Notebook §§3 and 5 show the dataset summaries and noise checks. [Dataset source](../src/datasets.py) · [Dataset tests](../tests/test_datasets.py) · [Synthetic category ranks](../results/tables/m4-synthetic-category-summary.csv) |
+| 17–19 | Split first with stratification and fit bins, rankings, and top-k selections on training rows only | PASS | The runner passes training rows and labels to each ranker. The fitted selector applies its stored column projection to held-out rows. Tests change held-out data and labels and verify that ranking and model fit are unaffected. [Benchmark runner](../scripts/benchmark_m4.py) · [Split manifest](../results/tables/m4-splits.csv) · [Selector tests](../tests/test_selector.py) · [Benchmark tests](../tests/test_benchmarks.py) |
+| 16, 18–19, 21 | Sweep bin counts from 5 to 100, store every tested ranking, plot rank shifts, and explain the bias–variance trade-off | PASS | Both strategies used 5, 10, 20, 30, 50, 75, and 100 bins. Notebook §6 and [theory §3](theory.md#bin-count-bias-and-variance) explain the trade-off. [Full rankings](../results/tables/m4-bin-sensitivity-rankings.csv) · [Synthetic rank shifts](../results/figures/m4-bin-rank-heatmap-synthetic.png) · [Wisconsin rank shifts](../results/figures/m4-bin-rank-heatmap-wisconsin.png) |
+| 10, 16, 18–19 | Benchmark at least two alternatives on identical training splits and explain agreements and disagreements | PASS | The benchmark compares MI, ANOVA F, and two-sample KS with both KL strategies. Notebook §7 and the final report explain the rankings of mean, variance, and shape shifts. [Adapters](../src/benchmarks.py) · [Per-feature rankings](../results/tables/m4-alternative-method-rankings.csv) · [Method agreement](../results/figures/m4-method-correlation.png) |
+| 16, 18–19, 21 | Use matched splits, classifier settings, seeds, and budgets. Compare with random and all-feature baselines | PASS | The protocol uses seeds 42–46, a fixed Random Forest, and common budgets of 3, 5, 10, 15, and 20. Random selection uses five draws per budget and split. The all-feature model uses all 30 columns once per split. [Protocol](../results/tables/m4-protocol.json) · [Run-level selections and metrics](../results/tables/m4-classifier-runs.csv) |
+| 16, 18–19, 21 | Report held-out F1 and ROC-AUC across repeated splits with mean and spread. Explain whether ranking improves classification | PASS | Notebook §§8 and 10 and the [final report](final-report.md#held-out-classifier-results) compare performance with sample SD across five splits. Synthetic and Wisconsin show different outcomes. [Classifier summaries](../results/tables/m4-classifier-summary.csv) · [F1 curves](../results/figures/m4-classifier-f1.png) · [ROC-AUC curves](../results/figures/m4-classifier-roc_auc.png) · [Paired deltas](../results/tables/m4-classifier-deltas.csv) |
+| 21 | Document modular, vectorized code and complete the 50,000 × 1,000 CPU stress test | PASS | The ranker processes one column at a time. Notebook §9 records both strategies with 1,000 finite scores, three timed CPU runs per strategy, and peak RSS. [Source modules](../src/) · [Stress runner](../scripts/benchmark_m3.py) · [Stress CSV](../results/tables/m3-stress-benchmark.csv) · [Environment](../results/tables/m3-environment.json) |
+| 16, 22 | Provide documented code, written analysis, and reproducible outputs in a GitHub submission | PASS | The [README](../README.md) links the [executed notebook](../notebooks/kl_feature_selection.ipynb), [theory](theory.md), [final report](final-report.md), [results](../results/), [pinned dependencies](../requirements.txt), and [reproduction commands](../README.md#reproduce-the-results). The deck gives Wednesday at 11:59 p.m. EAT as the submission deadline. |
+| 20–22 | Present and demonstrate the work, then defend decisions in technical Q&A | PARTIAL | Notebook §§2–9 provide a walkthrough and live demo. The deck allows up to 20 minutes and gives 12–15 minutes for presentation and demo and 5–8 minutes for Q&A. The live presentation and evaluator assessment are pending. |
 
-## Final verification
+## Verification
 
-- All 19 code cells ran in a fresh Python 3 kernel in 11.83 seconds wall time.
-  The notebook saved nine figures and rendered tables. It executes the live
-  demonstration and reads committed results for the large experiments.
-- `python -m pytest -W error` passed all 147 tests. `ruff check .` and
-  `ruff format --check .` passed.
-- Project documentation links were checked against the checkout. Headline
-  scores, precision and recall, runtime, and memory values were verified
-  against the committed artifacts. The report retains the
-  [M3 machine metadata](../results/tables/m3-environment.json) and the
-  [M4 configuration](../results/tables/m4-protocol.json).
-- An isolated replay reproduced 11 result CSVs, excluding fresh sensitivity
-  wall-clock times, and rendered all 15 M4 figures. Replaying M4 classifier
-  tables reused the completed split checkpoints. M3 robustness and a reduced
-  stress worker also ran successfully.
-- The tracked files were checked for local environments, caches, raw datasets,
-  and common credential patterns. The notebook includes its rendered images
-  so it can be reviewed directly from the checkout.
+- A fresh Python 3.14.8 environment installed all pinned dependencies and
+  passed `pip check`. The full suite passed 147 tests with warnings treated as
+  errors. Ruff lint and format checks passed.
+- All 19 notebook code cells ran in a fresh kernel and reproduced the saved
+  notebook, including its tables and nine figures. The benchmark sections
+  load committed measurements. All 210 relative documentation links resolved.
+- The final audit checked reported results against the committed CSVs,
+  including the 510 classifier runs, 4,200 bin-sweep feature ranks, 3,600
+  epsilon-sweep feature ranks, and full-size CPU stress runs.

@@ -7,6 +7,8 @@ skew, and whether the selected features help a held-out classifier.
 
 Start with the [executed demonstration notebook](notebooks/kl_feature_selection.ipynb).
 It runs a small live example and loads the recorded experimental results.
+See also the [written theory](docs/theory.md), [final report](docs/final-report.md),
+and [results tables and figures](results/).
 
 ## Main findings
 

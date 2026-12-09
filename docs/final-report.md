@@ -180,7 +180,11 @@ divergence did not guarantee better classification. Small subsets can contain
 high-scoring redundant variables, and a lower-ranked complementary feature can
 improve the model. In the synthetic seed-42 equal-width ranking,
 `variance_shift_03` and its redundant derivative occupied the first two
-positions. [Per-feature rankings](../results/tables/m4-alternative-method-rankings.csv) · [Classifier comparison](../results/tables/m4-classifier-summary.csv)
+positions. Quantile KL, ANOVA F, and KS put `mean_shift_03` first on that split,
+while MI put its derivative `redundant_mean` first. On Wisconsin at seed 42,
+quantile KL, MI, and KS put `worst perimeter` first. Equal-width KL put
+`mean concave points` first and ANOVA F put `worst concave points` first.
+[Per-feature rankings](../results/tables/m4-alternative-method-rankings.csv) · [Classifier comparison](../results/tables/m4-classifier-summary.csv)
 
 Quantile bins gave better average ranks for the synthetic skew category, but
 equal-width bins retained a distinction lost on the repeated-value example.
@@ -220,7 +224,7 @@ any alternatives inside training folds before fresh outer validation.
 - Kullback, S., and Leibler, R. A. (1951). *On Information and Sufficiency*.
   [Original article](https://doi.org/10.1214/aoms/1177729694)
 - Cover, T. M., and Thomas, J. A. (2006). *Elements of Information Theory*,
-  2nd edition. [Publisher](https://onlinelibrary.wiley.com/doi/book/10.1002/047174882X)
+  2nd edition. [Publisher](https://www.wiley.com/en-us/elements-of-information-theory-2nd-edition-p-9780471241959)
 - *Breast Cancer Wisconsin (Diagnostic)*. UCI Machine Learning Repository.
   [Dataset](https://doi.org/10.24432/C5DW2B)
 - Library references for the data wrapper and independent score verification.
